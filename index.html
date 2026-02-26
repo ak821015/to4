@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مركز تورنيدو - النظام المتطور</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <!-- خط Cairo من Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== الأساسيات الثابتة (بدون تغيير في البنية) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+        }
+        
+        body {
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #app {
+            flex: 1;
+            width: 100%;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px;
+            width: 100%;
+        }
+        
+        .header {
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            background: #1e293b;
+            text-align: center;
+            border-bottom: 2px solid #334155;
+            width: 100%;
+        }
+        
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 1px solid #334155;
+            width: 100%;
+        }
+        
+        h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: white;
+            font-weight: 700;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        
+        h4 {
+            font-size: 20px;
+            margin: 20px 0 15px;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        
+        .big-btn {
+            width: 100%;
+            padding: 40px 20px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            background: #2563eb;
+            color: white;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .big-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .big-btn:active {
+            transform: translateY(0);
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 16px;
+            direction: rtl;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #2563eb;
+            border-color: transparent;
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: #64748b;
+            font-size: 15px;
+        }
+        
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 5px 5px 5px 0;
+            transition: all 0.2s;
+            display: inline-block;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        button:hover {
+            background: #1d4ed8;
+        }
+        
+        .secondary {
+            background: #475569;
+        }
+        
+        .secondary:hover {
+            background: #334155;
+        }
+        
+        .device-list-item {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .device-info {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .device-status {
+            background: #2563eb;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        .device-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .detail-group {
+            margin: 20px 0;
+        }
+        
+        .detail-label {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            background: #0f172a;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        
+        hr {
+            border: none;
+            border-top: 2px solid #334155;
+            margin: 25px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #020617;
+            margin-top: 30px;
+            font-size: 16px;
+            border-top: 2px solid #1e293b;
+        }
+        
+        footer a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .mt-4 {
+            margin-top: 20px;
+        }
+        
+        .mb-2 {
+            margin-bottom: 10px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* ===== تحسينات مظهرية حديثة ومبهرة ===== */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            perspective: 1000px;
+        }
+        
+        .glass-login {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(37, 99, 235, 0.2) inset;
+            animation: float 8s ease-in-out infinite;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+            max-width: 550px;
+            margin: 20px auto;
+            text-align: center;
+            border-radius: 24px;
+        }
+        
+        .glass-login::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: 1;
+        }
+        
+        .login-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px 30px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-15px) rotateX(2deg); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .tornado-title {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
+            letter-spacing: 2px;
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px rgba(37, 99, 235, 0.5); }
+            50% { text-shadow: 0 0 60px rgba(37, 99, 235, 0.8); }
+        }
+        
+        .subtitle {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        
+        .matrix-container {
+            position: relative;
+            margin: 30px 0;
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .matrix-phrase {
+            font-size: 26px;
+            font-weight: 700;
+            color: #4ade80;
+            text-shadow: 0 0 15px #22c55e, 0 0 30px #15803d;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px 30px;
+            border-radius: 60px;
+            text-align: center;
+            letter-spacing: 2px;
+            border: 1px solid #4ade8040;
+            box-shadow: 0 0 40px #4ade8020;
+            transition: opacity 0.4s ease;
+            width: fit-content;
+            max-width: 90%;
+            backdrop-filter: blur(5px);
+            animation: matrixPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes matrixPulse {
+            0%, 100% { box-shadow: 0 0 30px #4ade8040; }
+            50% { box-shadow: 0 0 60px #4ade80; }
+        }
+        
+        .login-input {
+            text-align: center;
+            background: rgba(15, 23, 42, 0.8);
+            border: 2px solid #2563eb;
+            border-radius: 50px;
+            padding: 16px 25px;
+            font-size: 18px;
+            margin: 25px 0 20px;
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .login-input:focus {
+            box-shadow: 0 0 40px rgba(37, 99, 235, 0.6);
+            transform: scale(1.02);
+            border-color: #4f46e5;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(145deg, #2563eb, #4f46e5);
+            border-radius: 50px;
+            letter-spacing: 2px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .login-btn:hover::before {
+            left: 100%;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -5px rgba(37, 99, 235, 0.7);
+        }
+        
+        .features {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            color: #2563eb;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        
+        .feature-item {
+            padding: 5px 15px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 30px;
+            border: 1px solid #2563eb40;
+        }
+        
+        /* شريط البحث المحسن */
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .search-box input {
+            padding-right: 55px;
+            padding-left: 20px;
+            background: #0f172a;
+            border: 2px solid #2563eb;
+            border-radius: 50px;
+            box-shadow: 0 0 20px #2563eb30;
+            font-size: 16px;
+            height: 60px;
+            transition: all 0.3s;
+        }
+        
+        .search-box input:focus {
+            box-shadow: 0 0 40px #2563eb60;
+            border-color: #4f46e5;
+        }
+        
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 22px;
+            color: #2563eb;
+            z-index: 1;
+            opacity: 0.8;
+        }
+        
+        /* تقسيم الأجهزة حسب المراحل */
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 50px;
+            color: #94a3b8;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            min-width: 120px;
+        }
+        
+        .tab-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            box-shadow: 0 0 20px #2563eb;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin: 20px 0 10px;
+            color: #60a5fa;
+            font-weight: 700;
+            padding-right: 10px;
+            border-right: 4px solid #2563eb;
+        }
+        
+        .danger-btn {
+            background: #b91c1c;
+        }
+        
+        .danger-btn:hover {
+            background: #991b1b;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            .card {
+                padding: 20px;
+            }
+            .big-btn {
+                padding: 30px 15px;
+                font-size: 20px;
+            }
+            .device-list-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .device-actions {
+                width: 100%;
+            }
+            .device-actions button {
+                flex: 1;
+            }
+            button {
+                width: 100%;
+                margin: 5px 0;
+            }
+            .tornado-title {
+                font-size: 36px;
+            }
+            .matrix-phrase {
+                font-size: 18px;
+                padding: 12px 20px;
+            }
+            .section-tabs {
+                flex-direction: column;
+            }
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="app"></div>
+    
+    <footer>
+        جميع الحقوق محفوظة لـ 
+        <a href="https://www.facebook.com/ali.khaled.244644" target="_blank">
+            Ali Khaled  
+        </a>
+        © 2026
+    </footer>
+
+    <script>
+        // 🔷 إعدادات ثابتة
+        const API_URL = "https://script.google.com/macros/s/AKfycbxdXoP83JF3gkrd7WhPdPjZDotZvbIlXfq2Jb_mPZfXt_MJR0kVZUGGmtHxOBQS4Uex/exec";
+        let devices = [];
+        
+        // ==================== صفحات التطبيق ====================
+        
+        // صفحة تسجيل الدخول المبهرة
+        function loginPage() {
+            const app = document.getElementById("app");
+            app.innerHTML = `
+                <div class="container login-container">
+                    <div class="glass-login">
+                        <div class="login-content">
+                            <h1 class="tornado-title">🌀 تورنيدو</h1>
+                            <p class="subtitle">نظام إدارة متكامل</p>
+                            
+                            <div class="matrix-container">
+                                <div id="matrixPhrase" class="matrix-phrase">⚡ نظام يعتمد عليه</div>
+                            </div>
+                            
+                            <input type="password" id="pass" placeholder="كلمة المرور" class="login-input">
+                            <button onclick="checkLogin()" class="login-btn">🔓 فتح البوابة</button>
+                            
+                            <div class="features">
+                                <span class="feature-item">● آمن</span>
+                                <span class="feature-item">● سريع</span>
+                                <span class="feature-item">● ذكي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // مؤثر الماتريكس
+            const phrases = ["⚡ نظام يعتمد عليه", "✨ سلس و خفيف", "🏆 نظام AK الافضل في الشرق الاوسط"];
+            let i = 0;
+            setInterval(() => {
+                const el = document.getElementById("matrixPhrase");
+                if(el) {
+                    el.style.opacity = '0.3';
+                    el.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        el.textContent = phrases[i % phrases.length];
+                        el.style.opacity = '1';
+                        el.style.transform = 'scale(1)';
+                    }, 200);
+                    i++;
+                }
+            }, 2500);
+        }
+        
+        // التحقق من كلمة المرور
+        function checkLogin() {
+            const pass = document.getElementById("pass").value;
+            if (pass === "tornado1281") {
+                homePage();
+            } else {
+                alert("❌ كلمة المرور غير صحيحة");
+            }
+        }
+        
+        // الصفحة الرئيسية
+        function homePage() {
+            const app = document.getElementById("app");
+            app.innerHTML = `
+                <div class="header">🏠 الصفحة الرئيسية - مركز تورنيدو</div>
+                <div class="container">
+                    <button class="big-btn" onclick="step1Page()">➕ إضافة جهاز جديد</button>
+                    <button class="big-btn" onclick="loadDevices()">📋 عرض جميع الأجهزة</button>
+                </div>
+            `;
+        }
+        
+        // صفحة الخطوة الأولى
+        function step1Page() {
+            const app = document.getElementById("app");
+            app.innerHTML = `
+                <div class="header">📥 الخطوة الأولى: استلام جهاز جديد</div>
+                <div class="container">
+                    <div class="card">
+                        <h3>معلومات الجهاز والعميل</h3>
+                        
+                        <input type="text" id="deviceName" placeholder="اسم الجهاز (مثال: iPhone 12)">
+                        <input type="text" id="problem" placeholder="مشكلة الجهاز">
+                        <input type="text" id="customerName" placeholder="اسم العميل">
+                        <input type="text" id="customerPhone" placeholder="رقم هاتف العميل">
+                        <input type="text" id="receiverName" placeholder="اسم الموظف المستلم">
+                        <input type="text" id="firstTech" placeholder="اسم الفني المسؤول">
+                        <input type="text" id="servicePrice" placeholder="سعر الخدمة المبدئي">
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                            <button onclick="saveStep1()" style="flex: 2;">💾 حفظ البيانات</button>
+                            <button onclick="homePage()" class="secondary" style="flex: 1;">رجوع</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // حفظ الخطوة الأولى
+        async function saveStep1() {
+            const data = {
+                action: "step1",
+                deviceName: document.getElementById("deviceName").value,
+                problem: document.getElementById("problem").value,
+                customerName: document.getElementById("customerName").value,
+                customerPhone: document.getElementById("customerPhone").value,
+                receiverName: document.getElementById("receiverName").value,
+                firstTech: document.getElementById("firstTech").value,
+                servicePrice: document.getElementById("servicePrice").value
+            };
+            
+            try {
+                await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify(data)
+                });
+                alert("✅ تم تسجيل الجهاز بنجاح في الخطوة الأولى");
+                homePage();
+            } catch (error) {
+                alert("❌ حدث خطأ في الاتصال");
+            }
+        }
+        
+        // تحميل وعرض الأجهزة
+        async function loadDevices() {
+            const app = document.getElementById("app");
+            app.innerHTML = `
+                <div class="header">📋 قائمة الأجهزة</div>
+                <div class="container">
+                    <div class="text-center" style="padding: 40px;">
+                        <p>جاري تحميل البيانات...</p>
+                    </div>
+                </div>
+            `;
+            
+            try {
+                const res = await fetch(API_URL);
+                devices = await res.json();
+                displayDevicesList();
+            } catch (error) {
+                app.innerHTML = `
+                    <div class="container">
+                        <div class="card" style="text-align: center;">
+                            <h3 style="color: #ef4444;">❌ خطأ في التحميل</h3>
+                            <p>يرجى المحاولة مرة أخرى</p>
+                            <button onclick="homePage()">العودة للرئيسية</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // عرض قائمة الأجهزة مع تقسيم
+        function displayDevicesList() {
+            // تصنيف الأجهزة
+            const step1Devices = devices.filter(d => d["Current Step"] === "Step 1");
+            const step2Devices = devices.filter(d => d["Current Step"] === "Step 2");
+            const completedDevices = devices.filter(d => d["Current Step"] === "Completed");
+            
+            let html = `
+                <div class="header">📋 قائمة الأجهزة (${devices.length})</div>
+                <div class="container">
+                    <!-- شريط البحث -->
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="بحث شامل في جميع الأجهزة..." onkeyup="filterDevices()">
+                    </div>
+                    
+                    <!-- أزرار التبويب -->
+                    <div class="section-tabs">
+                        <button class="tab-btn active" onclick="showSection('all')" id="tab-all">الكل (${devices.length})</button>
+                        <button class="tab-btn" onclick="showSection('step1')" id="tab-step1">الخطوة الأولى (${step1Devices.length})</button>
+                        <button class="tab-btn" onclick="showSection('step2')" id="tab-step2">الخطوة الثانية (${step2Devices.length})</button>
+                        <button class="tab-btn" onclick="showSection('completed')" id="tab-completed">مكتمل (${completedDevices.length})</button>
+                    </div>
+                    
+                    <div id="devicesContainer">
+            `;
+            
+            if (devices.length === 0) {
+                html += `
+                    <div class="card" style="text-align: center;">
+                        <p style="color: #94a3b8;">لا توجد أجهزة مسجلة</p>
+                        <button onclick="step1Page()" style="margin-top: 15px;">➕ إضافة أول جهاز</button>
+                    </div>
+                `;
+            } else {
+                // أجهزة الخطوة الأولى
+                html += `<div id="section-step1" class="device-section">`;
+                if (step1Devices.length > 0) {
+                    html += `<div class="section-title">📥 الخطوة الأولى (${step1Devices.length})</div>`;
+                    step1Devices.forEach((device) => {
+                        const originalIndex = devices.findIndex(d => d["Device Code"] === device["Device Code"]);
+                        html += generateDeviceItem(device, originalIndex);
+                    });
+                }
+                html += `</div>`;
+                
+                // أجهزة الخطوة الثانية
+                html += `<div id="section-step2" class="device-section">`;
+                if (step2Devices.length > 0) {
+                    html += `<div class="section-title">🔧 الخطوة الثانية (${step2Devices.length})</div>`;
+                    step2Devices.forEach((device) => {
+                        const originalIndex = devices.findIndex(d => d["Device Code"] === device["Device Code"]);
+                        html += generateDeviceItem(device, originalIndex);
+                    });
+                }
+                html += `</div>`;
+                
+                // الأجهزة المكتملة
+                html += `<div id="section-completed" class="device-section">`;
+                if (completedDevices.length > 0) {
+                    html += `<div class="section-title">✅ مكتمل (${completedDevices.length})</div>`;
+                    completedDevices.forEach((device) => {
+                        const originalIndex = devices.findIndex(d => d["Device Code"] === device["Device Code"]);
+                        html += generateDeviceItem(device, originalIndex);
+                    });
+                }
+                html += `</div>`;
+                
+                html += `<div style="margin-top: 25px;"><button onclick="homePage()" class="secondary">⬅️ العودة للرئيسية</button></div>`;
+            }
+            
+            html += `</div></div>`;
+            document.getElementById("app").innerHTML = html;
+            
+            // إظهار كل الأقسام
+            showSection('all');
+        }
+        
+        // دالة توليد عنصر جهاز
+        function generateDeviceItem(device, index) {
+            const step = device["Current Step"];
+            let stepName = "📥 استلام";
+            let statusClass = "device-status";
+            
+            if (step === "Step 2") {
+                stepName = "🔧 صيانة";
+            } else if (step === "Completed") {
+                stepName = "✅ مكتمل";
+            }
+            
+            return `
+                <div class="device-list-item device-row" data-index="${index}" data-deviceid="${device["Device Code"] || ''}">
+                    <div>
+                        <span class="device-info">${device["Device Name"] || "غير محدد"}</span>
+                        <span class="${statusClass}">${stepName}</span>
+                    </div>
+                    <div class="device-actions">
+                        <button onclick="details(${index})">🔍 التفاصيل</button>
+                        <button class="secondary" onclick="historyPage(${index})">📜 السجل</button>
+                        <button class="danger-btn" onclick="promptDelete('${device["Device Code"]}', ${index})">🗑️ حذف</button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // دالة إظهار قسم معين
+        window.showSection = function(section) {
+            // تحديث الأزرار
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            const activeTab = document.getElementById(`tab-${section}`);
+            if (activeTab) activeTab.classList.add('active');
+            
+            // إظهار/إخفاء الأقسام
+            const sections = document.querySelectorAll('.device-section');
+            sections.forEach(sec => sec.style.display = 'none');
+            
+            if (section === 'all') {
+                sections.forEach(sec => sec.style.display = 'block');
+            } else {
+                const selectedSection = document.getElementById(`section-${section}`);
+                if (selectedSection) selectedSection.style.display = 'block';
+            }
+        };
+        
+        // دالة البحث الشامل
+        window.filterDevices = function() {
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            const rows = document.querySelectorAll('.device-row');
+            let visibleCount = 0;
+            
+            rows.forEach(row => {
+                const index = row.getAttribute('data-index');
+                const device = devices[index];
+                if (!device) return;
+                
+                const searchableText = Object.values(device).join(' ').toLowerCase();
+                if (searchableText.includes(query) || query === '') {
+                    row.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // تحديث العداد
+            const header = document.querySelector('.header');
+            if(header) header.innerText = `📋 قائمة الأجهزة (${visibleCount} من ${devices.length})`;
+        };
+
+        // دالة طلب كلمة المرور قبل الحذف
+        window.promptDelete = function(deviceCode, index) {
+            const pwd = prompt("🔐 أدخل كلمة المرور الخاصة بالحذف:");
+            if (pwd === "t1281") {
+                if (confirm("⚠️ هل أنت متأكد؟ سيتم حذف الجهاز نهائياً من القاعدة.")) {
+                    deleteDevice(deviceCode, index);
+                }
+            } else {
+                alert("❌ كلمة مرور خاطئة. لا يمكن الحذف.");
+            }
+        };
+
+        // دالة الحذف الفعالة
+        async function deleteDevice(code, index) {
+            try {
+                // محاولة الحذف من السيرفر
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ 
+                        action: "delete", 
+                        code: code 
+                    })
+                });
+                
+                // محاولة قراءة الاستجابة
+                let result;
+                try {
+                    result = await response.json();
+                } catch (e) {
+                    // إذا لم تكن استجابة JSON، نفترض نجاح العملية
+                    result = { success: true };
+                }
+                
+                if (result.success) {
+                    alert("✅ تم حذف الجهاز نهائياً.");
+                    // حذف من المصفوفة المحلية
+                    devices.splice(index, 1);
+                    // إعادة عرض القائمة
+                    displayDevicesList();
+                } else {
+                    alert("❌ فشل الحذف. يرجى المحاولة مرة أخرى.");
+                }
+            } catch (error) {
+                console.error("خطأ في الحذف:", error);
+                alert("❌ خطأ في الاتصال بالخادم. سيتم الحذف محلياً فقط.");
+                
+                // حذف محلي في حالة فشل الاتصال
+                devices.splice(index, 1);
+                displayDevicesList();
+            }
+        }
+        
+        // دالة التفاصيل
+        function details(index) {
+            const device = devices[index];
+            const currentStep = device["Current Step"];
+            
+            let html = `
+                <div class="header">🔍 تفاصيل الجهاز</div>
+                <div class="container">
+                    <div class="card">
+                        <h3>${device["Device Name"] || "جهاز"}</h3>
+                        <p><strong>كود الجهاز:</strong> ${device["Device Code"] || "—"}</p>
+                        <p><strong>الحالة:</strong> ${currentStep === "Step 1" ? "📥 الخطوة الأولى" : currentStep === "Step 2" ? "🔧 الخطوة الثانية" : "✅ مكتمل"}</p>
+            `;
+            
+            if (currentStep === "Step 1") {
+                html += `
+                    <hr>
+                    <h4>🔧 الانتقال للخطوة الثانية (صيانة)</h4>
+                    <input type="text" id="repairTech" placeholder="اسم الفني">
+                    <textarea id="repairDetails" placeholder="تفاصيل العمل"></textarea>
+                    <select id="workedBefore">
+                        <option value="No">مش هشتغل في الجهاز</option>
+                        <option value="Yes">هشتغل في الجهاز</option>
+                    </select>
+                    <button onclick="saveStep2('${device["Device Code"]}')" style="width: 100%; margin-top: 15px;">💾 حفظ ونقل للخطوة الثانية</button>
+                `;
+            }
+            else if (currentStep === "Step 2") {
+                html += `
+                    <hr>
+                    <h4>📦 الخطوة الثالثة (تسليم)</h4>
+                    <input type="text" id="lastTech" placeholder="آخر فني اشتغل">
+                    <select id="repairedStatus">
+                        <option value="تم اصلاحه">تم اصلاحه</option>
+                        <option value="مرفوض">مرفوض</option>
+                    </select>
+                    <textarea id="afterNotes" placeholder="ملاحظات بعد الصيانة"></textarea>
+                    <input type="text" id="finalPrice" placeholder="السعر النهائي">
+                    <input type="text" id="deliveredBy" placeholder="اسم المسلِّم">
+                    <button onclick="saveStep3('${device["Device Code"]}')" style="width: 100%; margin-top: 15px;">✅ إنهاء وتسليم</button>
+                `;
+            }
+            else {
+                html += `
+                    <hr>
+                    <div style="background: #05966920; padding: 20px; border-radius: 8px; text-align: center;">
+                        <p style="color: #34d399; font-size: 18px;">✅ تم تسليم الجهاز وانتهت جميع الخطوات</p>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <hr>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="loadDevices()" class="secondary" style="flex: 1;">⬅️ رجوع</button>
+                    <button onclick="historyPage(${index})" style="flex: 1;">📜 عرض السجل الكامل</button>
+                </div>
+                </div></div>
+            `;
+            
+            document.getElementById("app").innerHTML = html;
+        }
+        
+        // حفظ الخطوة الثانية
+        async function saveStep2(code) {
+            const data = {
+                action: "step2",
+                code: code,
+                repairTech: document.getElementById("repairTech").value,
+                repairDetails: document.getElementById("repairDetails").value,
+                workedBefore: document.getElementById("workedBefore").value
+            };
+            
+            try {
+                await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify(data)
+                });
+                alert("✅ تم نقل الجهاز للخطوة الثانية");
+                loadDevices();
+            } catch (error) {
+                alert("❌ حدث خطأ في الاتصال");
+            }
+        }
+        
+        // حفظ الخطوة الثالثة
+        async function saveStep3(code) {
+            const data = {
+                action: "step3",
+                code: code,
+                lastTech: document.getElementById("lastTech").value,
+                repairedStatus: document.getElementById("repairedStatus").value,
+                afterNotes: document.getElementById("afterNotes").value,
+                finalPrice: document.getElementById("finalPrice").value,
+                deliveryStatus: "Completed",
+                deliveredBy: document.getElementById("deliveredBy").value
+            };
+            
+            try {
+                await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify(data)
+                });
+                alert("✅ تم إنهاء الجهاز بنجاح");
+                loadDevices();
+            } catch (error) {
+                alert("❌ حدث خطأ في الاتصال");
+            }
+        }
+        
+        // صفحة السجل
+        function historyPage(index) {
+            const d = devices[index];
+            
+            let html = `
+                <div class="header">📜 سجل الجهاز</div>
+                <div class="container">
+                    <div class="card">
+                        <h3 style="color: #60a5fa;">${d["Device Name"] || "جهاز"}</h3>
+                        
+                        <h4>🟢 الخطوة الأولى - استلام</h4>
+                        <div class="detail-value"><strong>كود الجهاز:</strong> ${d["Device Code"] || "—"}</div>
+                        <div class="detail-value"><strong>العميل:</strong> ${d["Customer Name"] || "—"}</div>
+                        <div class="detail-value"><strong>رقم الهاتف:</strong> ${d["Customer Phone"] || "—"}</div>
+                        <div class="detail-value"><strong>المشكلة:</strong> ${d["Problem"] || "—"}</div>
+                        <div class="detail-value"><strong>الفني الأول:</strong> ${d["First Technician"] || "—"}</div>
+                        <div class="detail-value"><strong>السعر المبدئي:</strong> ${d["Service Price"] || "—"}</div>
+            `;
+            
+            if (d["Repair Technician"]) {
+                html += `
+                    <hr>
+                    <h4>🔵 الخطوة الثانية - صيانة</h4>
+                    <div class="detail-value"><strong>فني الصيانة:</strong> ${d["Repair Technician"]}</div>
+                    <div class="detail-value"><strong>تفاصيل:</strong> ${d["Repair Details"] || "—"}</div>
+                    <div class="detail-value"><strong>بدأ شغل فيه بنفسه ؟:</strong> ${d["Worked Before"] === "Yes" ? "نعم" : "لا"}</div>
+                `;
+            }
+            
+            if (d["Last Technician"]) {
+                html += `
+                    <hr>
+                    <h4>🟣 الخطوة الثالثة - تسليم</h4>
+                    <div class="detail-value"><strong>آخر فني:</strong> ${d["Last Technician"]}</div>
+                    <div class="detail-value"><strong>حالة الإصلاح:</strong> ${d["Repaired Status"] || "—"}</div>
+                    <div class="detail-value"><strong>ملاحظات:</strong> ${d["After Repair Notes"] || "—"}</div>
+                    <div class="detail-value"><strong>السعر النهائي:</strong> ${d["Final Price"] || "—"}</div>
+                    <div class="detail-value"><strong>مسلّم بواسطة:</strong> ${d["Delivered By"] || "—"}</div>
+                `;
+            }
+            
+            html += `
+                <hr>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="loadDevices()" class="secondary" style="flex: 1;">⬅️ رجوع</button>
+                    <button onclick="details(${index})" style="flex: 1;">🔍 التفاصيل</button>
+                </div>
+                </div></div>
+            `;
+            
+            document.getElementById("app").innerHTML = html;
+        }
+        
+        // بدء التطبيق
+        loginPage();
+
+        // =================================================================
+        // بداية الكود الجديد - نظام تحويل الصوت إلى نص احترافي (مستقل تماماً)
+        // =================================================================
+        
+        (function() {
+            'use strict';
+            
+            // التحقق من دعم المتصفح
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const isSupported = !!SpeechRecognition;
+            
+            // إذا كان غير مدعوم، نخرج فوراً
+            if (!isSupported) return;
+            
+            // المتغيرات العامة للنظام
+            const activeRecognitions = new Map(); // لتتبع التسجيلات النشطة
+            const voiceButtonsMap = new WeakMap(); // لمنع تكرار الأزرار
+            
+            // دالة تحديد اللغة المناسبة
+            function detectLanguage(inputElement) {
+                const placeholder = inputElement.placeholder || '';
+                const id = inputElement.id || '';
+                const name = inputElement.name || '';
+                
+                // إذا كان placeholder يحتوي على حروف لاتينية
+                const hasLatin = /[a-zA-Z]/.test(placeholder);
+                
+                if (hasLatin) {
+                    return 'en-US';
+                }
+                return 'ar-EG';
+            }
+            
+            // دالة التحقق من أن الحقل ليس كلمة مرور
+            function isPasswordField(input) {
+                const type = input.type || '';
+                const id = (input.id || '').toLowerCase();
+                const name = (input.name || '').toLowerCase();
+                const className = (input.className || '').toLowerCase();
+                
+                // قائمة الكلمات الممنوعة
+                const forbiddenWords = ['password', 'pass', 'pwd', 'كلمة المرور', 'كلمةالمرور'];
+                
+                // التحقق من النوع
+                if (type === 'password') return true;
+                
+                // التحقق من id, name, class
+                const textToCheck = `${id} ${name} ${className}`;
+                
+                return forbiddenWords.some(word => textToCheck.includes(word));
+            }
+            
+            // دالة إدراج النص في موضع المؤشر
+            function insertAtCursor(input, text) {
+                const start = input.selectionStart;
+                const end = input.selectionEnd;
+                const value = input.value;
+                
+                // إدراج النص في موضع المؤشر
+                input.value = value.substring(0, start) + text + value.substring(end);
+                
+                // تحريك المؤشر بعد النص المضاف
+                const newPos = start + text.length;
+                input.setSelectionRange(newPos, newPos);
+                
+                // تشغيل حدث input لتحديث أي روابط
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            
+            // دالة إنشاء زر الصوت
+            function createVoiceButton(inputElement) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = '🎤 اكتب بصوتك';
+                button.style.marginRight = '10px';
+                button.style.marginTop = '5px';
+                button.style.marginBottom = '5px';
+                button.style.backgroundColor = '#10b981';
+                button.style.border = 'none';
+                button.style.padding = '8px 16px';
+                button.style.borderRadius = '6px';
+                button.style.cursor = 'pointer';
+                button.style.fontSize = '14px';
+                button.style.fontWeight = 'bold';
+                button.style.transition = 'all 0.3s';
+                button.style.minWidth = '120px';
+                
+                let recognition = null;
+                let isListening = false;
+                let finalTranscript = '';
+                
+                // دالة إيقاف التسجيل
+                function stopListening() {
+                    if (recognition && isListening) {
+                        recognition.stop();
+                    }
+                }
+                
+                // دالة بدء التسجيل
+                function startListening() {
+                    if (!isSupported) {
+                        alert('❌ متصفحك لا يدعم خاصية التعرف على الصوت');
+                        return;
+                    }
+                    
+                    try {
+                        recognition = new SpeechRecognition();
+                        const language = detectLanguage(inputElement);
+                        
+                        recognition.lang = language;
+                        recognition.continuous = true;
+                        recognition.interimResults = true;
+                        recognition.maxAlternatives = 1;
+                        
+                        let interimTranscript = '';
+                        finalTranscript = '';
+                        
+                        recognition.onstart = () => {
+                            isListening = true;
+                            button.textContent = '🔴 جاري التسجيل...';
+                            button.style.backgroundColor = '#ef4444';
+                            button.style.transform = 'scale(1.05)';
+                            
+                            // حفظ في الخريطة
+                            activeRecognitions.set(inputElement, recognition);
+                        };
+                        
+                        recognition.onresult = (event) => {
+                            interimTranscript = '';
+                            
+                            for (let i = event.resultIndex; i < event.results.length; i++) {
+                                const transcript = event.results[i][0].transcript;
+                                
+                                if (event.results[i].isFinal) {
+                                    // النص النهائي - نضيفه للحقل
+                                    insertAtCursor(inputElement, transcript + ' ');
+                                } else {
+                                    // النص المؤقت - نخزنه فقط للعرض
+                                    interimTranscript += transcript;
+                                }
+                            }
+                            
+                            // يمكن إضافة عرض للنص المؤقت إذا أردنا
+                            if (interimTranscript) {
+                                button.textContent = `🔴 ${interimTranscript}...`;
+                            }
+                        };
+                        
+                        recognition.onerror = (event) => {
+                            console.log('Speech recognition error:', event.error);
+                            
+                            let errorMessage = '❌ حدث خطأ في التعرف على الصوت.';
+                            
+                            switch(event.error) {
+                                case 'no-speech':
+                                    errorMessage = '❌ لم يتم اكتشاف أي صوت. حاول مرة أخرى.';
+                                    break;
+                                case 'audio-capture':
+                                    errorMessage = '❌ لا يمكن الوصول إلى الميكروفون. تأكد من توصيله.';
+                                    break;
+                                case 'not-allowed':
+                                    errorMessage = '❌ تم رفض إذن الوصول إلى الميكروفون.';
+                                    break;
+                                case 'network':
+                                    errorMessage = '❌ مشكلة في الشبكة. تحقق من اتصالك.';
+                                    break;
+                                case 'aborted':
+                                    // تم الإيقاف يدوياً - لا نعرض خطأ
+                                    return;
+                            }
+                            
+                            alert(errorMessage);
+                        };
+                        
+                        recognition.onend = () => {
+                            isListening = false;
+                            button.textContent = '🎤 اكتب بصوتك';
+                            button.style.backgroundColor = '#10b981';
+                            button.style.transform = 'scale(1)';
+                            
+                            // إزالة من الخريطة
+                            activeRecognitions.delete(inputElement);
+                            
+                            // تنظيف
+                            if (recognition) {
+                                recognition.onstart = null;
+                                recognition.onresult = null;
+                                recognition.onerror = null;
+                                recognition.onend = null;
+                                recognition = null;
+                            }
+                        };
+                        
+                        recognition.start();
+                        
+                    } catch (error) {
+                        console.error('Speech recognition error:', error);
+                        alert('❌ فشل بدء التعرف على الصوت. تأكد من استخدام HTTPS.');
+                        
+                        isListening = false;
+                        button.textContent = '🎤 اكتب بصوتك';
+                        button.style.backgroundColor = '#10b981';
+                    }
+                }
+                
+                // حدث النقر على الزر
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    if (isListening) {
+                        stopListening();
+                    } else {
+                        startListening();
+                    }
+                });
+                
+                // إيقاف التسجيل تلقائياً عند فقدان التركيز
+                inputElement.addEventListener('blur', () => {
+                    if (isListening) {
+                        stopListening();
+                    }
+                });
+                
+                // إيقاف التسجيل عند حذف العنصر
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        mutation.removedNodes.forEach((node) => {
+                            if (node === inputElement || node.contains(inputElement)) {
+                                if (isListening) {
+                                    stopListening();
+                                }
+                                observer.disconnect();
+                            }
+                        });
+                    });
+                });
+                
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
+                
+                return button;
+            }
+            
+            // دالة إضافة أزرار الصوت للحقول المؤهلة
+            function addVoiceButtons() {
+                // جميع أنواع الحقول المطلوبة
+                const selectors = [
+                    'textarea',
+                    'input[type="text"]',
+                    'input[type="search"]',
+                    'input[type="email"]',
+                    'input[type="tel"]',
+                    'input[type="number"]',
+                    'input:not([type])' // input بدون type يعتبر text
+                ];
+                
+                const inputs = document.querySelectorAll(selectors.join(','));
+                
+                inputs.forEach(input => {
+                    // استبعاد حقول كلمة المرور
+                    if (isPasswordField(input)) return;
+                    
+                    // استبعاد حقل البحث الرئيسي
+                    if (input.id === 'searchInput') return;
+                    
+                    // التحقق من عدم إضافة زر مسبقاً
+                    if (voiceButtonsMap.has(input)) return;
+                    
+                    const parent = input.parentNode;
+                    if (!parent) return;
+                    
+                    const button = createVoiceButton(input);
+                    
+                    // إضافة الزر بعد الحقل
+                    if (input.nextSibling) {
+                        parent.insertBefore(button, input.nextSibling);
+                    } else {
+                        parent.appendChild(button);
+                    }
+                    
+                    voiceButtonsMap.set(input, button);
+                });
+            }
+            
+            // إيقاف جميع التسجيلات النشطة
+            function stopAllRecognitions() {
+                activeRecognitions.forEach((recognition) => {
+                    try {
+                        recognition.stop();
+                    } catch (e) {
+                        // تجاهل الأخطاء
+                    }
+                });
+                activeRecognitions.clear();
+            }
+            
+            // مراقبة التغييرات في DOM
+            const observer = new MutationObserver(() => {
+                // تأخير بسيط للتأكد من اكتمال التحديث
+                setTimeout(() => {
+                    addVoiceButtons();
+                }, 100);
+            });
+            
+            // بدء المراقبة بعد تحميل الصفحة
+            window.addEventListener('load', () => {
+                addVoiceButtons();
+                
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
+            });
+            
+            // إيقاف التسجيلات عند التنقل داخل SPA
+            const originalFunctions = {
+                homePage: window.homePage,
+                step1Page: window.step1Page,
+                loadDevices: window.loadDevices,
+                details: window.details,
+                historyPage: window.historyPage
+            };
+            
+            // نلف الدوال الرئيسية لإيقاف التسجيل قبل تغيير الصفحة
+            ['homePage', 'step1Page', 'loadDevices', 'details', 'historyPage'].forEach(funcName => {
+                const originalFunc = window[funcName];
+                if (originalFunc) {
+                    window[funcName] = function(...args) {
+                        stopAllRecognitions();
+                        return originalFunc.apply(this, args);
+                    };
+                }
+            });
+            
+            // إيقاف التسجيل قبل حفظ البيانات
+            const saveFunctions = ['saveStep1', 'saveStep2', 'saveStep3'];
+            saveFunctions.forEach(funcName => {
+                const originalFunc = window[funcName];
+                if (originalFunc) {
+                    window[funcName] = async function(...args) {
+                        stopAllRecognitions();
+                        return await originalFunc.apply(this, args);
+                    };
+                }
+            });
+            
+            // تنظيف عند إعادة تحميل الصفحة
+            window.addEventListener('beforeunload', () => {
+                stopAllRecognitions();
+                observer.disconnect();
+            });
+            
+        })();
+        // =================================================================
+        // نهاية الكود الجديد
+        // =================================================================
+    </script>
+</body>
+</html>
